@@ -4,7 +4,7 @@ import Link from "next/link"
 
 export default function Navbar() {
   return (
-    <nav className="fixed top-9 left-0 right-0 z-50 bg-opacity-95 backdrop-blur-sm">
+    <nav className="fixed top-9 left-0 right-0 z-55 bg-opacity-95 backdrop-blur-sm">
       <div className="max-w-7xl mx-auto px-4 py-3  bg-white rounded-2xl cus-navbar">
         <div className="flex justify-between items-center">
           {/* Logo */}

@@ -68,7 +68,7 @@ const services = [
 
 export default function ServicesSection() {
   return (
-    <section className="bg-[#5AA8C5] py-20 md:py-32">
+    <section className="bg-[#5AA8C5] servicesection">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16">
