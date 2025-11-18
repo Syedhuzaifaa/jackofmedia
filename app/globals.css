@@ -233,7 +233,7 @@ body {
   color: #284b63;
 }
 .contact-btn {
-  padding: 18px 28px;
+  padding: 10px 28px;
   border-radius: 49px 49px 17px 49px;
   font-family: "Inter", sans-serif;
   font-style: normal;
@@ -259,12 +259,15 @@ body {
 .hero-section {
   background-image: url("/JM2.png");
       padding-bottom: 198px;
+          background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
 }
 .card-head {
   font-family: "Inter", sans-serif;
   font-style: normal;
   font-weight: 600;
-  font-size: 20px;
+  font-size: 16px;
   line-height: 25px;
   display: flex;
   align-items: center;
@@ -344,7 +347,7 @@ body {
   margin-bottom: 70px;
 }
 .serviceicon {
-  background: #9eb3c2;
+  background: #9EB3C2;
   border: 4px solid #1a3d6f;
   width: max-content;
   border-radius: 100%;
@@ -492,4 +495,87 @@ color: #1A3D6F;
 .chat img{
       margin-right: -21px;
 
+}
+
+.aboutus-text{
+font-family: 'Outfit', sans-serif;
+font-style: normal;
+font-weight: 400;
+font-size: 64px;
+line-height: 73px;
+color: #62ACC8;
+}
+.aboutus-text span{
+color: #1A3D6F;
+
+}
+.clipboard{
+  height: min-content;
+}
+
+.clip{
+  animation: rotate 4s linear infinite;
+}
+@keyframes rotate {
+  0%{
+    transform: rotate(0deg);
+  }
+  20%{
+    transform: rotate(10deg);
+  }
+  80%{
+    transform: rotate(-10deg);
+  }
+  100%{
+    transform: rotate(0deg);
+  }
+}
+
+.clip2{
+  animation: rotate2 3s linear infinite;
+}
+@keyframes rotate2 {
+  0%{
+    transform: rotate(0deg);
+  }
+  20%{
+    transform: rotate(10deg);
+  }
+  80%{
+    transform: rotate(-10deg);
+  }
+  100%{
+    transform: rotate(0deg);
+  }
+}
+.serviceicon:hover {
+  animation: flip3d 0.8s linear 1;
+  /* transform-style: preserve-3d; */
+}
+
+@keyframes flip3d {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.6s ease;
+}
+
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0px);
+}
+
+.fade-up.hide {
+  opacity: 0;
+  transform: translateY(40px);
 }

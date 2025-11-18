@@ -7,32 +7,81 @@ import { useEffect, useRef, useState } from "react";
 const projects = [
   {
     id: 1,
-    title: "Modern Branding",
-    category: "Brand Design",
     image: "/modern-branding-design.jpg",
   },
   {
     id: 2,
-    title: "Digital Marketing",
-    category: "Social Media",
     image: "/digital-marketing-campaign.png",
   },
   {
     id: 3,
-    title: "Website Redesign",
-    category: "UI/UX Design",
     image: "/website-redesign-interface.jpg",
   },
   {
     id: 4,
-    title: "App Interface",
-    category: "Mobile Design",
     image: "/mobile-app-interface.png",
   },
   {
     id: 5,
-    title: "Print Campaign",
-    category: "Print Design",
+    image: "/print-design-campaign.jpg",
+  },
+  {
+    id: 6,
+    image: "/print-design-campaign.jpg",
+  },
+  {
+    id: 7,
+    image: "/print-design-campaign.jpg",
+  },
+  {
+    id: 8,
+    image: "/print-design-campaign.jpg",
+  },
+  {
+    id: 9,
+    image: "/print-design-campaign.jpg",
+  },
+  {
+    id: 10,
+    image: "/print-design-campaign.jpg",
+  },
+  {
+    id: 11,
+    image: "/print-design-campaign.jpg",
+  },
+  {
+    id: 12,
+    image: "/print-design-campaign.jpg",
+  },
+  {
+    id: 13,
+    image: "/print-design-campaign.jpg",
+  }, {
+    id: 14,
+    image: "/print-design-campaign.jpg",
+  }, {
+    id: 15,
+    image: "/print-design-campaign.jpg",
+  }, {
+    id: 16,
+    image: "/print-design-campaign.jpg",
+  }, {
+    id: 17,
+    image: "/print-design-campaign.jpg",
+  }, {
+    id: 18,
+    image: "/print-design-campaign.jpg",
+  }, {
+    id: 19,
+    image: "/print-design-campaign.jpg",
+  }, {
+    id: 20,
+    image: "/print-design-campaign.jpg",
+  }, {
+    id: 21,
+    image: "/print-design-campaign.jpg",
+  }, {
+    id: 20,
     image: "/print-design-campaign.jpg",
   },
 ];
@@ -58,6 +107,7 @@ export default function ProjectCarousel() {
     setCurrentIndex(index);
     setIsAutoPlay(false);
   };
+  const DOT_COUNT = 5;
 
   const nextSlide = () => {
     setCurrentIndex((prev) => (prev + 1) % projects.length);
@@ -140,9 +190,7 @@ export default function ProjectCarousel() {
     else if (diff === 1 || diff === projects.length - 1) {
       const side = diff === 1 ? 1 : -1;
       return {
-        transform: `translateX(${side * 180}px) scale(0.85) rotate(${
-          side * 5
-        }deg)`,
+        transform: `translateX(${side * 250}px) translateY(${-70}px) scale(0.85)`,
         zIndex: 40,
         opacity: 0.9,
       };
@@ -151,9 +199,7 @@ export default function ProjectCarousel() {
     else if (diff === 2 || diff === projects.length - 2) {
       const side = diff === 2 ? 1 : -1;
       return {
-        transform: `translateX(${side * 340}px) scale(0.7) rotate(${
-          side * 10
-        }deg)`,
+        transform: `translateX(${side * 420}px) translateY(${-130}px) scale(0.7) `,
         zIndex: 30,
         opacity: 0.6,
       };
@@ -183,9 +229,8 @@ export default function ProjectCarousel() {
           <div
             className="flex transition-transform duration-500 ease-out"
             style={{
-              transform: `translateX(calc(-${currentIndex * 100}% + ${
-                isDragging ? dragStart - dragCurrent : 0
-              }px))`,
+              transform: `translateX(calc(-${currentIndex * 100}% + ${isDragging ? dragStart - dragCurrent : 0
+                }px))`,
             }}
           >
             {projects.map((project) => (
@@ -207,7 +252,7 @@ export default function ProjectCarousel() {
   // Desktop view - original carousel
   return (
     <section className="bg-[#5aa8c5] py-20 md:py-32">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16">
           <div className=" inline-block bg-white px-4 py-3 mb-4 shadow-sm main-btn">
@@ -229,7 +274,7 @@ export default function ProjectCarousel() {
         {/* Carousel Container */}
         <div
           ref={carouselRef}
-          className="relative h-96 md:h-[450px] flex items-center justify-center mb-12 overflow-hidden cursor-grab active:cursor-grabbing"
+          className="relative pt-[130px] pb-[80px] mt-[-80px] h-100 md:h-[560px] flex items-center justify-center mb-12 overflow-hidden cursor-grab active:cursor-grabbing"
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUp}
@@ -272,7 +317,7 @@ export default function ProjectCarousel() {
             className="p-2 md:p-3 bg-white rounded-full hover:bg-teal-50 transition shadow-md"
           >
             <svg
-              className="w-6 h-6 text-teal-600"
+              className="w-6 h-6 text-[#1A3D6F]"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -287,25 +332,29 @@ export default function ProjectCarousel() {
           </button>
 
           <div className="flex gap-2">
-            {projects.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => goToSlide(index)}
-                className={`w-3 h-3 rounded-full transition-all ${
-                  index === currentIndex
-                    ? "bg-teal-600 w-8"
-                    : "bg-teal-300 hover:bg-teal-400"
-                }`}
-              />
-            ))}
+            {Array.from({ length: DOT_COUNT }).map((_, index) => {
+              const isActive = Math.floor(currentIndex / (projects.length / DOT_COUNT)) === index;
+
+              return (
+                <button
+                  key={index}
+                  onClick={() =>
+                    goToSlide(Math.floor((projects.length / DOT_COUNT) * index))
+                  }
+                  className={`w-3 h-3 rounded-full transition-all ${isActive ? "bg-[#1A3D6F] w-8" : "bg-[#065A82] hover:bg-[#1A3D6F]"
+                    }`}
+                />
+              );
+            })}
           </div>
+
 
           <button
             onClick={nextSlide}
             className="p-2 md:p-3 bg-white rounded-full hover:bg-teal-50 transition shadow-md"
           >
             <svg
-              className="w-6 h-6 text-teal-600"
+              className="w-6 h-6 text-[#1A3D6F]"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"

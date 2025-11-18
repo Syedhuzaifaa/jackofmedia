@@ -10,7 +10,7 @@ export default function Navbar() {
           {/* Logo */}
           <div className="flex items-center gap-2">
             <div className=" ">
-              <img src="/JM1.png" alt="" width={100} height={90}/>
+              <img src="/JM1.png" alt="" width={70} height={90}/>
             </div>
             <span className="jack-logo-text">JACK OF MEDIA</span>
           </div>
@@ -35,7 +35,7 @@ export default function Navbar() {
           </div>
 
           {/* Contact Button */}
-          <button className="px-6 py-2 bg-blue-900 text-white rounded-full font-bold hover:bg-blue-950 transition contact-btn">
+          <button className="px-2 py-2 bg-blue-900 text-white rounded-full font-bold hover:bg-blue-950 transition contact-btn">
             CONTACT US
           </button>
         </div>

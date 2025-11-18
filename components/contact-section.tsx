@@ -3,19 +3,27 @@
 export default function ContactSection() {
   return (
     <section className="bg-white py-20 md:py-32">
+      <div className="flex justify-center">
+          <div className=" inline-block bg-white px-4 py-3 mb-4 shadow-sm main-btn">
+            <div className="flex gap-3">
+              <img src="/JM1.png" alt="" width={50} height={27} />
+              <span className="text-teal-600 font-semibold text-sm">
+                About Us
+              </span>
+            </div>
+          </div>
+      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
         <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Left - Content */}
           <div>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+            
+            <h2 className="aboutus-text text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
               Why Choose
               <br />
               <span className="text-teal-600">Jack Of Media?</span>
             </h2>
-            <p className="text-gray-600 text-lg mb-8 leading-relaxed">
-              We combine strategic thinking with creative excellence to deliver results that matter for your brand.
-            </p>
-
             <div className="space-y-6">
               {[
                 {
